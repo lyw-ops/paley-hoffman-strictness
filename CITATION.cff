@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the working draft using the preferred citation below."
+title: "Strictness of the Hoffman Bound for Theta on Paley Neighborhoods"
+authors:
+  - family-names: Lyu
+    given-names: Yuwei
+repository-code: "https://github.com/lyw-ops/paley-hoffman-strictness"
+license-url: "https://github.com/lyw-ops/paley-hoffman-strictness/blob/e64d7829649530fdf28ff30d6d74c96ecbb55d98/LICENSE"
+preferred-citation:
+  type: unpublished
+  title: "Strictness of the Hoffman Bound for Theta on Paley Neighborhoods"
+  authors:
+    - family-names: Lyu
+      given-names: Yuwei
+  year: 2026
+  notes: "Working draft, 22 December 2026"
+  license: CC-BY-4.0
+  url: "https://github.com/lyw-ops/paley-hoffman-strictness/blob/e64d7829649530fdf28ff30d6d74c96ecbb55d98/paper/main.pdf"
+  repository-code: "https://github.com/lyw-ops/paley-hoffman-strictness"
