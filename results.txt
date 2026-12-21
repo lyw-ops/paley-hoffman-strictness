@@ -1,0 +1,11 @@
+through 24649: 1356 eligible, 1347 pass, 9 residual
+p=5 g=2 ell=3 z=2 sizes={1: 1} rank=1 of 2
+p=13 g=2 ell=7 z=3 sizes={1: 1, 2: 2} all full
+p=17 g=3 ell=17 z=2 sizes={1: 1, 2: 3} all full
+p=29 g=2 ell=29 z=4 sizes={1: 1, 2: 4, 4: 1} all full
+p=37 g=2 ell=19 z=2 sizes={2: 7, 3: 1} all full
+p=61 g=2 ell=31 z=3 sizes={2: 11, 3: 1, 4: 1} all full
+p=73 g=5 ell=37 z=2 sizes={1: 1, 2: 7, 4: 5} all full
+p=149 g=2 ell=149 z=4 sizes={1: 1, 2: 25, 4: 4, 6: 1} all full
+p=157 g=5 ell=79 z=3 sizes={2: 25, 3: 1, 4: 6} all full
+111 blocks checked, 110 full, one deficient at 5

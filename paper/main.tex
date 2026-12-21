@@ -1,0 +1,535 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[osf,largesc]{newpxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxmath}
+\usepackage{microtype,booktabs}
+\usepackage[hmargin=30mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{184B64}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Strictness of the Hoffman Bound for Theta on Paley Neighborhoods},
+ pdfauthor={Yuwei Lyu},pdfsubject={Working draft, 22 December 2026}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Theta on Paley neighborhoods}}
+\fancyhead[R]{\small\color{ink}\textsc{Working draft}\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\thq}{\theta_+(q)}
+\newcommand{\thp}{\theta_+(p)}
+\DeclareMathOperator{\ord}{ord}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Strictness of the Hoffman Bound for Theta\\[3pt]
+on Paley Neighborhoods\par}
+\medskip
+{\large\href{https://github.com/lyw-ops}{Yuwei Lyu}\par}
+\smallskip
+{\small\color{ink}\textsc{Working draft}\quad 22 December 2026}
+\end{center}
+\begin{abstract}
+For a Paley graph of prime order, when does the least eigenvalue of
+the complementary neighborhood graph give the exact Lov\'asz theta
+bound on neighborhood cliques? We prove that equality holds only at
+order five. Equality would concentrate a Fourier probability measure
+on too few characters to satisfy the required zeros. A Jacobi sum
+argument bounds each nonconstant spectral multiplicity by 78, enough
+for primes above $157^2$. A reproducible integer computation covers the
+remaining primes. Every odd square prime power gives equality by a
+subfield construction. The strict inequality gives no fixed relative
+saving as the prime grows.
+\end{abstract}
+
+\section{The finite comparison}
+For an odd prime power $q\equiv1\pmod4$, join two elements of $\F_q$
+when their difference is a nonzero square. Let $G_q$ be the graph
+induced on the neighbors of zero, the group $Q=(\F_q^\times)^2$ of
+order $n=(q-1)/2$. Every clique in the full graph can be translated
+to contain zero. Thus its size is at most $1+\thq$, where
+\[
+  \thq=\vartheta(\overline{G_q})
+\]
+uses ordinary Lov\'asz theta. The plus sign specifies the graph whose
+cliques we bound. Write $B$ for the adjacency matrix of
+$\overline{G_q}$, of degree $m=n/2$, and set
+\[
+ L=-\lambda_{\min}(B),\qquad H_q=\frac{nL}{m+L}.
+\]
+The regular-graph ratio bound gives $\thq\le H_q$
+\cite[Theorem~9]{lovasz}. We use the actual least eigenvalue at
+each order.
+
+\paragraph{Example.}
+At $q=13$ the cyclic ordering $1,4,3,12,9,10$ lists successive
+powers of $4$. Only the two immediate neighbors of $1$ are adjacent
+to it in $G_{13}$, so $G_{13}$ is a six-cycle. Its complement has
+steps $2,3,4$ modulo $6$, with eigenvalues $3,-2,0,1,0,-2$.
+Thus $H_{13}=12/5$. A clique of size two and a two-coloring of the
+cycle give $\theta_+(13)=2$ by the theta sandwich bound. We will
+also see this strictness directly from the three forbidden steps.
+
+\begin{thm}\label{thm:main}
+For every prime $p\equiv1\pmod4$ with $p\ge13$ one has $\thp<H_p$.
+At $p=5$ both values are $1$. For every odd prime power $r$,
+$\theta_+(r^2)=H_{r^2}=r-1$.
+\end{thm}
+
+\paragraph{Relation to earlier work.}
+Magsino, Mixon and Parshall \cite[Propositions 2--3]{mmp} give the
+circulant programs for ordinary and strengthened theta.
+Kunisky \cite[(82)--(83)]{kunisky} writes the local sign spectrum
+as restricted character sums. The two extensions of a character in
+that description leave open how often distinct characters have
+the same eigenvalue. For regular graphs Sason
+\cite[Proposition 1(a)]{sason} records sufficient symmetry conditions
+for equality in the ratio bound. The condition we use below follows
+from the usual slack argument.
+
+Our contribution here is the all-prime comparison in
+Theorem~\ref{thm:main}. We combine a coarse count of possible Jacobi
+sum coincidences with a restriction test and a finite verification.
+The arithmetic has direct precedents in work on Fermat curves,
+especially Aoki's classification \cite{aoki}. Section~\ref{sec:cm}
+identifies the relevant triples and compares Benoist's distinct
+coincidence problem. We claim no priority for these arithmetic
+ingredients, the theta program or its equality test. Our search
+for an earlier statement of the graph comparison is inconclusive.
+
+\section{Equality requires a restricted Fourier support}
+Extend the quadratic character $\chi$ by zero at zero. Put
+$s(x)=\chi(1-x)$ on $Q$ and $D=\{x\in Q:s(x)=-1\}$. Since
+$\chi(-1)=1$, we have $s(x^{-1})=s(x)$. The forbidden pairs for
+the clique program are exactly $(x,y)$ with $y/x\in D$.
+To check the degree, sum over the two square roots of each $x\in Q$.
+The number of pairs $(z,w)$ satisfying $w^2=z^2-1$ is $q-1$,
+by choosing $z-w\ne0$ and taking $z+w=(z-w)^{-1}$. Consequently
+\[
+  2\sum_{x\in Q}s(x)=\sum_{z\in\F_q^\times}\chi(z^2-1)=-2.
+\]
+As $s$ vanishes just at $1$, this gives $|D|=n/2=m$.
+
+Index the characters of $Q$ additively by $j\in\Z/n\Z$, writing
+$\psi_j$ for the character and $0$ for the trivial index.
+The eigenvalues of $B$ are
+\[
+ b_j=\sum_{x\in D}\psi_j(x)\in\mathbb R,\quad b_0=m,\qquad
+ M=\{j\ne0:b_j=-L\}.
+\]
+Here $L>0$ since the trace is zero. The ordinary theta program
+maximizes $\sum_{x,y}X_{xy}$ over real symmetric positive
+semidefinite matrices of trace one, zero at forbidden pairs.
+An independent set in $\overline{G_q}$ gives a feasible normalized
+outer product of its indicator, with objective its size. For the
+other side of the sandwich, factor $X$ as the Gram matrix of
+vectors $v_x$. Within each color class of $G_q$ they are pairwise
+orthogonal. If there are $k$ classes, Cauchy--Schwarz applied to
+their vector sums gives
+$\|\sum_x v_x\|^2\le k\sum_x\|v_x\|^2=k$, bounding the objective.
+
+Average $X$ over simultaneous multiplication of both indices by
+elements of $Q$. This preserves feasibility and objective, giving
+$X_{xy}=f(y/x)/n$ with $f(1)=1$. Diagonalization in the
+character basis gives precisely the conditions
+\begin{equation}\label{eq:program}
+ f(x)=\sum_j w_j\psi_j(x),\qquad
+ w_j=w_{-j}\ge0,\qquad \sum_j w_j=1,\qquad f|_D=0 .
+\end{equation}
+Indeed the eigenvalues of $X$ are $w_{-j}$, and every such row
+produces a feasible $X$. The objective is $T=nw_0$. This is
+\cite[Proposition 2]{mmp} after rescaling the row by $n$.
+Values of $f$ may have either sign. The order-two index $n/2$ is
+counted once throughout.
+
+Summing $f$ on $D$ gives $\sum_j b_jw_j=0$. With $S=\{0\}\cup M$
+this becomes
+\begin{equation}\label{eq:slack}
+ \frac{m+L}{n}(H_q-T)=\sum_{j\notin S}(b_j+L)w_j .
+\end{equation}
+This bound is optimized over scalar penalties. The largest eigenvalue
+of $\one\one^{\mathsf T}-cB$ for $c\ge0$ is
+$\max\{n-cm,cL\}$, minimized at $c=n/(m+L)$ with value $H_q$.
+For $c<0$ the constant mode already gives more than $n$.
+The feasible set of weights is compact and nonempty (take uniform
+weights). Hence equality holds precisely when \eqref{eq:program}
+admits weights supported on $S$. Such weights automatically have
+$w_0=L/(m+L)$. Equivalently, the matrix
+\[
+  A_S=(\psi_j(x))_{x\in D,\, j\in S}
+\]
+must have a kernel vector with the probability and symmetry
+constraints in \eqref{eq:program}. Full column rank rules out
+equality. Rank deficiency alone need not provide the required signs.
+
+For the six-cycle example, $S=\{0,1,-1\}$. A relation on the
+three forbidden steps would give a Laurent polynomial with exponents
+$-1,0,1$ vanishing at three distinct sixth roots of unity.
+Multiplying by the variable gives a quadratic, so the relation is
+zero. At $q=5$, $B$ is the adjacency of $K_2$ and the only feasible
+row is $\one_{\{1\}}$. This gives $\theta_+(5)=H_5=1$.
+
+\section{A spectral estimate and the square case}
+Choose a generator $g$ of $\F_q^\times$, put $N=q-1=2n$ and set
+$\omega(g)=\zeta_N=\exp(2\pi i/N)$. Use the indexing
+$\psi_j(g^2)=\zeta_N^{2j}$. Extend all multiplicative characters
+by zero at zero. For $a\not\equiv0,n\pmod N$ put
+\[
+ J_a=\sum_{x\in\F_q}\omega^a(x)\chi(1-x).
+\]
+For $j\ne0$ either lift $a\equiv j\pmod n$ gives
+\begin{equation}\label{eq:jac}
+ |J_a|=\sqrt q,\qquad
+ \sum_{x\in Q}\psi_j(x)s(x)=\tfrac12(J_a+J_{a+n})=\Re J_a,
+ \qquad b_j=-\tfrac12(1+\Re J_a).
+\end{equation}
+For the modulus, let $e$ be any nontrivial additive character of the
+field and put $\tau(\alpha)=\sum_x\alpha(x)e(x)$. For nontrivial
+$\alpha$, expansion and the substitution $x=uy$ give
+\[
+ |\tau(\alpha)|^2
+ =\sum_{u\ne0}\alpha(u)\sum_{y\ne0}e((u-1)y)=q.
+\]
+In $\tau(\omega^a)\tau(\chi)$ group terms by $x+y=v$.
+The group $v=0$ sums to zero since $\omega^{a+n}$ is nontrivial.
+For $v\ne0$ substitute $x=vu$ to obtain the product
+$J_a\tau(\omega^{a+n})$. This proves the first identity. For the
+second, insert $(1+\chi(x))/2$ on $\F_q^\times$ and invert $x$ in
+$J_{a+n}$, using $\chi(1-1/x)=\chi(x)\chi(1-x)$. This yields
+$J_{a+n}=J_{-a}=\overline{J_a}$. The formula for $b_j$ follows
+from $2\one_D=1-\one_{\{1\}}-s$ on $Q$. The order-two character of
+$Q$ has lifts $n/2,3n/2$, both covered by the calculation.
+
+It follows that $|b_j|\le(1+\sqrt q)/2$ for every $j\ne0$. Since
+$nL/(m+L)$ increases with $L$, substitution yields
+\begin{equation}\label{eq:ceiling}
+ \thq\le H_q\le \sqrt q-1.
+\end{equation}
+When $q=r^2$, the subgroup $U=\F_r^\times$ lies in $Q$ since
+$r-1$ divides $(r^2-1)/2$. For $x\in U\setminus\{1\}$,
+$1-x\in U$. Thus $U$ is a clique, or equivalently $\one_U$ is a
+feasible row whose matrix consists of all-ones blocks scaled by
+$1/n$ on cosets of $U$. Its mass $r-1$ attains \eqref{eq:ceiling}.
+This proves the square part of Theorem~\ref{thm:main}.
+
+\begin{lem}\label{lem:gram}
+If $(2|M|+1)^2<q$, then $\thq<H_q$.
+\end{lem}
+\begin{proof}
+The Gram matrix $A_S^*A_S$ has diagonal $m$ and off-diagonal entries
+$b_{j-k}$ of modulus at most $(1+\sqrt q)/2$. The hypothesis is
+exactly $|M|(1+\sqrt q)/2<m$. A nonzero kernel vector is impossible
+by considering a coordinate of maximal modulus. Thus $A_S$ has
+full column rank.
+\end{proof}
+
+\section{Counting equal eigenvalues over a prime field}
+For the remainder of the proof take $q=p$ prime. The following
+argument counts all coincidences within a given nonconstant
+eigenvalue, regardless of its position in the spectrum.
+
+\subsection{Reduction at all places above the prime}
+Suppose two lifts $a,b\not\equiv0,n\pmod N$ give equal $b_j$ in
+\eqref{eq:jac}. Two points on a circle centered at zero with equal
+real part are equal or conjugate. Replacing $b$ by $-b$ if necessary,
+we have $J_a=J_b$.
+
+Write $[h]_N$ for the least nonnegative residue. For every
+$t\in(\Z/N\Z)^\times$, reduce $\Z[\zeta_N]$ into $\F_p$ by
+$\zeta_N\mapsto g^t$. This is well-defined since $p\nmid N$ and
+$g^t$ has order $N$, so it is a root of the $N$th cyclotomic
+polynomial. Put $k=[ta]_N$. Then $k\notin\{0,n\}$ and
+\[
+ J_a\ \longmapsto\
+ \sum_{x\in\F_p} x^k(1-x)^n
+ =\sum_{i=0}^n(-1)^i\binom ni\sum_{x\in\F_p}x^{k+i}.
+\]
+Every exponent lies strictly between $0$ and $2N$. The only
+possible nonzero inner sum is at $k+i=N$, where it equals
+$-1$ in $\F_p$. This term occurs exactly for $k>n$ and its
+coefficient is nonzero since $n<p$. Equal Jacobi sums therefore
+force
+\begin{equation}\label{eq:sign}
+ \operatorname{sgn}\sin(2\pi ta/N)
+ =\operatorname{sgn}\sin(2\pi tb/N)
+ \quad\text{for every unit }t\bmod N.
+\end{equation}
+Only necessity will be used.
+
+\subsection{Arithmetic precedents and the common modulus}\label{sec:cm}
+The half-interval test is classical. Koblitz
+\cite[(7) and the lemma on pp.~231--232]{koblitz} uses
+Stickelberger exponents for Jacobi sums of two identical characters
+of odd prime order. Benoist \cite[Proposition 3.1 and \S\S4.2--4.3]{benoist}
+uses binomial reduction to compare $J(\bar\alpha,\beta)$ with
+$J(\alpha,\beta)$ up to roots of unity. Our two first characters
+can vary independently with the second character fixed quadratic.
+
+There is a closer connection to the complex multiplication types
+of Fermat Jacobians. Koblitz and Rohrlich
+\cite[Theorems 1 and 4]{kr} treat, in particular, moduli prime to
+six and powers of two. We explain the exact overlap with Aoki
+\cite[pp.~2--4]{aoki}, including the common divisor issue.
+Set
+\[
+ h=\gcd(a,b,n),\quad d=N/h,\quad u=a/h,\quad v=b/h,\quad
+ C(u)=(u,d/2-u,d/2)\pmod d.
+\]
+Here $d$ is even and all entries are nonzero. Both triples sum
+to zero modulo $d$. Their concatenation $C(u)*(-C(v))$ is primitive:
+the gcd of the six entries and $d$ is $\gcd(u,v,d/2)=1$.
+Units modulo $N$ map onto the units modulo $d$ by the Chinese
+remainder theorem, so \eqref{eq:sign} descends to this modulus.
+For a unit $t$ modulo $d$, the sum of the fractional parts of the
+three entries of $tC(u)/d$ is $1$ if $[tu]_d<d/2$ and $2$ otherwise.
+Negating a triple replaces this sum by three minus itself.
+Thus \eqref{eq:sign} says exactly that the six fractional parts
+sum to three for every such $t$.
+
+This is Aoki's six-entry condition. The triple occurs explicitly
+in group~(3) of his Theorem~0.1, whose isogeny statement assumes
+inequivalent triples. Theorem~0.3 lists the primitive concatenations
+up to permutation outside the exceptional moduli on p.~2.
+We use neither an inference from isogeny to equality of Jacobi sums
+nor a classification at the exceptions. The following direct bound
+works at every modulus arising here.
+
+\subsection{An elementary count}
+\begin{prop}\label{prop:mult}
+Each eigenvalue on the nonconstant character space has
+multiplicity at most $78$.
+\end{prop}
+\begin{proof}
+For $c\in\Z/N\Z$ let $R(c)$ be the average of $\exp(2\pi itc/N)$
+over all units $t$. If $d=\ord(c)$ is its additive order, uniform
+projection to the units modulo $d$ gives
+$R(c)=\mu(d)/\varphi(d)$. Indeed the sum of primitive $d$th roots
+is $\mu(d)$ by M\"obius inversion of the sum over all $d$th roots.
+This includes $R(0)=1$.
+
+For the sign-matched lifts in \eqref{eq:sign} let
+$A=2\pi ta/N$, $C=2\pi tb/N$ and $U=\sin A\sin C$.
+Then $0\le U\le1$. Average $4U\ge4U^2$ using
+$2U=\cos(A-C)-\cos(A+C)$ and
+$4U^2=(1-\cos 2A)(1-\cos 2C)$ to get
+\begin{equation}\label{eq:ram}
+\begin{split}
+ 1\le{}&2R(a-b)-2R(a+b)+R(2a)+R(2b)\\
+       &-\tfrac12 R(2(a-b))-\tfrac12 R(2(a+b)).
+\end{split}
+\end{equation}
+The absolute coefficients sum to $7$. Some argument has
+$|R|\ge1/7$, so its order is squarefree with totient at most seven.
+The possible orders form the divisor-closed set
+\[
+ \mathcal D=\{1,2,3,5,6,7,10,14\},\qquad
+ \sum_{d\in\mathcal D}\varphi(d)=26 .
+\]
+Indeed a prime factor must lie in $\{2,3,5,7\}$ and the product of
+the predecessors of the distinct factors is at most seven.
+
+Put $E=\{c:\ord(2c)\in\mathcal D\}$. There are at most $26$
+elements of order in $\mathcal D$ in the cyclic group, each with at
+most two preimages under doubling. Thus $|E|\le52$, and $E$ also
+contains every element of order in $\mathcal D$.
+
+Collect both lifts of every nonconstant character giving the chosen
+eigenvalue. If all lie in $E$ we are done. Otherwise fix one lift
+$a\notin E$. For each other lift $b$, \eqref{eq:ram} forces
+$b\in E\cup(a+E)\cup(-a+E)$. This union is closed under negation,
+so the possible sign change of $b$ is harmless. It also contains
+$a$ and has at most $156$ members. Dividing by two lifts per
+character proves the claim.
+\end{proof}
+
+Lemma~\ref{lem:gram} now proves strictness for $p>157^2=24649$.
+
+\section{The exact finite verification}\label{sec:finite}
+It remains to treat primes $p\equiv1\pmod4$ through $24649$.
+Both steps use reductions of cyclotomic integers. They do not
+require identifying the least eigenvalue numerically.
+
+\paragraph{Step 1. A sieve for the multiplicity.}
+At $t=1$, the sign sum in \eqref{eq:jac} for index $1\le a<n$
+reduces to
+\[
+ \sum_{x\in Q}x^a(1-x)^n
+   = n(-1)^{n-a}\binom na
+   = n(-1)^a\binom na\pmod p .
+\]
+In the binomial expansion the only surviving exponent is $n$, by
+orthogonality on $Q$, and $n$ is even. Equality of two nonconstant
+$b_j$ implies equality of these sign sums and hence of their residues.
+The largest count $c_p$ of any one residue of
+$u_a=(-1)^a\binom na\bmod p$ therefore bounds $|M|$ from above.
+Accidental collisions after reduction can only enlarge a class.
+
+The script \texttt{scripts/check.py} enumerates $p=5,9,\ldots,24649$,
+testing primality by trial division through $\lfloor\sqrt p\rfloor$.
+It takes $u_0=1$ and computes $u_a=-(n+1-a)u_{a-1}/a$ in $\F_p$,
+counting only $1\le a<n$. Of $1356$ primes, $1347$ satisfy
+$(2c_p+1)^2<p$ and pass by Lemma~\ref{lem:gram}. The remaining
+nine are in Table~\ref{tab:finite}.
+
+\paragraph{Step 2. Rank at a split prime.}
+Choose the least generator $g$ modulo $p$, the least prime
+$\ell\equiv1\pmod n$ and the least positive residue $z$ of exact
+order $n$ modulo $\ell$. The script checks orders by enumerating
+the powers and checking return to $1$. Set
+\[
+ I=\{i:1\le i<n,\ 1-g^{2i}\text{ is a nonsquare modulo }p\}.
+\]
+These are the row indices of $D$ in powers of $g^2$. Partition
+$1,\ldots,n-1$ by the value $\sum_{i\in I}z^{ai}\pmod\ell$ at
+index $a$. This is the reduction of $b_a$ under
+$\Z[\zeta_n]\to\F_\ell$, $\zeta_n\mapsto z$. Thus $M$ is contained
+in a single block $F$. For every block the program performs Gaussian
+elimination over $\F_\ell$ on
+\[
+  (z^{ia})_{i\in I,\,a\in\{0\}\cup F}.
+\]
+Full column rank exhibits a minor nonzero modulo $\ell$. The
+corresponding determinant over $\Z[\zeta_n]$ is then nonzero in
+$\C$. If every block passes, taking the columns in $S$ inside the
+block containing $M$ proves full rank of $A_S$. This implication
+uses only one direction of reduction.
+
+\begin{table}[ht]
+\centering
+\caption{Residual primes and modular ranks. Each size column counts
+blocks of that size before adjoining the constant column. The last
+column counts blocks failing full column rank.}
+\label{tab:finite}
+\smallskip
+\begin{tabular}{rrrr@{\qquad}rrrrr@{\qquad}r}
+\toprule
+$p$&$g$&$\ell$&$z$&\multicolumn{5}{c}{Block size}&Failed\\
+\cmidrule(lr){5-9}
+&&&&1&2&3&4&6&\\
+\midrule
+5&2&3&2&1&0&0&0&0&1\\
+13&2&7&3&1&2&0&0&0&0\\
+17&3&17&2&1&3&0&0&0&0\\
+29&2&29&4&1&4&0&1&0&0\\
+37&2&19&2&0&7&1&0&0&0\\
+61&2&31&3&0&11&1&1&0&0\\
+73&5&37&2&1&7&0&5&0&0\\
+149&2&149&4&1&25&0&4&1&0\\
+157&5&79&3&0&25&1&6&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All $110$ blocks above $5$ pass. At $5$ the single matrix has rank
+one with two columns, as expected from the explicit equality.
+This completes the computer-assisted part of
+Theorem~\ref{thm:main}. Running \texttt{make verify} from the
+repository root recomputes both steps and compares the complete
+summary with \texttt{results.txt}. Only Python integer arithmetic
+and the standard library are needed for this calculation.
+
+\section{How much strictness follows?}
+The proof gives a positive but small additive bound. For
+$p>157^2$ put $d=\varphi(n)/2$. Then
+\begin{equation}\label{eq:gap}
+ H_p-\thp\ \ge\
+ \frac{n}{m+L}\left(1-\frac{158}{\sqrt p+1}\right)p^{-(d-1)/2}.
+\end{equation}
+Indeed, summing $f(x)\overline{\psi_k(x)}$ over $D$ yields
+\[
+ 0=\sum_j b_{j-k}w_j\ \ge\ mw_k-L(1-w_k).
+\]
+Thus $w_k\le L/(m+L)\le2/(\sqrt p+1)$ by \eqref{eq:ceiling}.
+As $|S|\le79$, the weight outside $S$ is at least the factor
+in parentheses in \eqref{eq:gap}.
+
+Fix $a\in M$. For $j\notin S$ the number $b_j-b_a>0$ is an
+algebraic integer in the maximal real subfield of $\Q(\zeta_n)$.
+This field has degree $d$ since $n>2$ and complex conjugation has
+order two. Every embedding comes from raising $\zeta_n$ to a
+unit power, so the conjugates are differences of two nonconstant
+eigenvalues. Their moduli are at most $\sqrt p$ by
+\eqref{eq:jac}, as the constant terms cancel. The field norm is a
+nonzero integer, giving $b_j-b_a\ge p^{-(d-1)/2}$. Apply
+\eqref{eq:slack} to an optimizer to obtain \eqref{eq:gap}.
+
+This argument excludes concentration on the exact minimum
+eigenspace. It supplies no comparable exclusion for collections of
+characters with eigenvalues close to the minimum. In particular
+it leaves open a bound $\thp\le(1-\eta)\sqrt p$ with fixed
+$\eta>0$ at all sufficiently large eligible primes and the sharper
+question whether $\thp/\sqrt n\to1$
+\cite[Entry 12, Conjecture 26]{eth}. We make no classification
+for nonsquare prime powers of extension degree greater than one.
+
+\paragraph{Credit and status.}
+\href{https://github.com/lyw-ops}{Yuwei Lyu},
+\href{https://github.com/lyw-ops/paley-hoffman-strictness}{project and verification code}
+(intended repository). This working draft and its \LaTeX{} source
+are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The original code is MIT licensed. AI systems contributed to
+the mathematical argument, computational checks, literature
+comparison and writing. Human mathematical review is pending.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{aoki} N. Aoki.
+\href{https://archive.mpim-bonn.mpg.de/id/eprint/1240/1/preprint_1989_82.pdf}{Simple
+factors of the jacobian of a Fermat curve and the Picard number
+of a product of Fermat curves}. MPIM preprint 89-82 (1989),
+printed pp.~2--4, Theorems 0.1 and 0.3.
+
+\bibitem{eth} A. S. Bandeira, D. Dmitriev, K. Lucca,
+P. Nizi\'c-Nikolac and A. R\"odder.
+\href{https://arxiv.org/pdf/2603.29571v1}{Randomstrasse101: Open
+Problems of 2025}. arXiv:2603.29571v1 (2026), p.~9.
+
+\bibitem{benoist} Y. Benoist.
+\href{https://arxiv.org/pdf/2406.11529v2}{Fourier transform in
+cyclic groups}. arXiv:2406.11529v2 (2024), pp.~10, 20--21.
+
+\bibitem{koblitz} N. Koblitz.
+\href{https://doi.org/10.4153/CMB-1991-037-6}{Jacobi sums,
+irreducible zeta-polynomials, and cryptography}.
+\emph{Canad. Math. Bull.} \textbf{34} (1991), 229--235.
+
+\bibitem{kr} N. Koblitz and D. Rohrlich.
+\href{https://doi.org/10.4153/CJM-1978-099-6}{Simple factors in
+the Jacobian of a Fermat curve}. \emph{Canad. J. Math.}
+\textbf{30} (1978), 1183--1205, especially pp.~1185--1187.
+
+\bibitem{kunisky} D. Kunisky.
+\href{https://arxiv.org/pdf/2303.16475v1}{Spectral pseudorandomness
+and the road to improved clique number bounds for Paley graphs}.
+arXiv:2303.16475v1 (2023), p.~22 (PDF p.~24).
+
+\bibitem{lovasz} L. Lov\'asz.
+\href{https://doi.org/10.1109/TIT.1979.1055985}{On the Shannon
+capacity of a graph}. \emph{IEEE Trans. Inform. Theory}
+\textbf{25} (1979), 1--7, Theorem~9 on p.~5.
+
+\bibitem{mmp} M. Magsino, D. G. Mixon and H. Parshall.
+\href{https://arxiv.org/pdf/1907.05971v1}{Linear programming bounds
+for cliques in Paley graphs}. arXiv:1907.05971v1 (2019), PDF p.~4.
+
+\bibitem{sason} I. Sason.
+\href{https://arxiv.org/pdf/2301.02820v1}{Observations on the
+Lov\'asz $\theta$-function, graph capacity, eigenvalues, and strong
+products}. arXiv:2301.02820v1 (2023), p.~11, (24).
+\end{thebibliography}
+\end{document}

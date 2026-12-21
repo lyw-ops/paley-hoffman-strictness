@@ -1,0 +1,49 @@
+Copyright (c) 2026 Yuwei Lyu
+
+Paper and LaTeX source (CC BY 4.0)
+
+Yuwei Lyu licenses "Strictness of the Hoffman Bound for Theta on Paley
+Neighborhoods", including paper/main.pdf and paper/main.tex, under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution
+Yuwei Lyu, "Strictness of the Hoffman Bound for Theta on Paley
+Neighborhoods", working draft, 2026.
+https://github.com/lyw-ops/paley-hoffman-strictness
+CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+
+Code (MIT)
+
+The following MIT License applies to the original code in this
+repository, including the Makefile and any build or verification scripts.
+
+MIT License
+
+Copyright (c) 2026 Yuwei Lyu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party material
+
+Third-party works, fonts, packages and other dependencies remain subject
+to their respective terms. The licenses above apply only to material for
+which Yuwei Lyu has the right to grant these permissions.
