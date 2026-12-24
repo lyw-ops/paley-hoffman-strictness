@@ -1,8 +1,10 @@
 # Strictness of the Hoffman Bound for Theta on Paley Neighborhoods
 
-**[Yuwei Lyu](https://github.com/lyw-ops) · Working draft · 22 December 2026**
+**[Yuwei Lyu](https://github.com/lyw-ops) · Working draft · 22 December 2026 · revised 24 December 2026**
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source comparisons](PROVENANCE.md) · [Review notes](REVIEW.md) · [How to cite](#how-to-cite) · [DOI 10.5281/zenodo.25588349](https://doi.org/10.5281/zenodo.25588349)
+
+**Revision of 24 December 2026.** The [paper](paper/main.pdf) in this repository is a revised draft. It clarifies the notation for theta, relates the result to the companion draft on Fourier certificates, and notes why the reduction argument does not extend directly to nonsquare prime powers. The theorem, its proof and the finite verification are unchanged. The DOI and the citation below identify the version of 22 December 2026. A separate AI review checked the changes and found no mathematical error. Human review is pending.
 
 For a Paley graph of order $q$ let $G_q$ be the graph on the neighbors of zero. Its cliques are bounded by ordinary Lovász theta of the complement. Put $n=(q-1)/2$ and let $-L$ be the least eigenvalue of the adjacency matrix of that complement.
 
@@ -50,7 +52,7 @@ The [22 December manuscript](https://github.com/lyw-ops/paley-hoffman-strictness
 
 Yuwei Lyu. *Strictness of the Hoffman Bound for Theta on Paley Neighborhoods*. Working draft, 22 December 2026. Zenodo. [doi:10.5281/zenodo.25588349](https://doi.org/10.5281/zenodo.25588349).
 
-The DOI identifies this version. The Zenodo record holds the same PDF as [this repository](https://github.com/lyw-ops/paley-hoffman-strictness/blob/e64d7829649530fdf28ff30d6d74c96ecbb55d98/paper/main.pdf), byte for byte.
+The DOI identifies the version of 22 December 2026. The Zenodo record holds the same PDF as [the reviewed revision `e64d782` of this repository](https://github.com/lyw-ops/paley-hoffman-strictness/blob/e64d7829649530fdf28ff30d6d74c96ecbb55d98/paper/main.pdf), byte for byte.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
