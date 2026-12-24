@@ -6,6 +6,13 @@ authors:
     given-names: Yuwei
 repository-code: "https://github.com/lyw-ops/paley-hoffman-strictness"
 license-url: "https://github.com/lyw-ops/paley-hoffman-strictness/blob/e64d7829649530fdf28ff30d6d74c96ecbb55d98/LICENSE"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25588349
+    description: "Zenodo record of the working draft PDF, 22 December 2026"
+  - type: url
+    value: "https://github.com/lyw-ops/paley-hoffman-strictness/blob/e64d7829649530fdf28ff30d6d74c96ecbb55d98/paper/main.pdf"
+    description: "The same PDF in this repository at the reviewed revision e64d782"
 preferred-citation:
   type: unpublished
   title: "Strictness of the Hoffman Bound for Theta on Paley Neighborhoods"
@@ -13,7 +20,9 @@ preferred-citation:
     - family-names: Lyu
       given-names: Yuwei
   year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25588349
   notes: "Working draft, 22 December 2026"
   license: CC-BY-4.0
-  url: "https://github.com/lyw-ops/paley-hoffman-strictness/blob/e64d7829649530fdf28ff30d6d74c96ecbb55d98/paper/main.pdf"
+  url: "https://doi.org/10.5281/zenodo.25588349"
   repository-code: "https://github.com/lyw-ops/paley-hoffman-strictness"
